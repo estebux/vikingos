@@ -51,6 +51,12 @@ nav li:focus-within > .submenu{
 }
 
 @media (max-width:700px){
+    nav a[aria-current="page"]{
+        background-color:#29251e;
+        border-bottom:0;
+        border-left:3px solid #c79b45;
+        font-weight:700;
+    }
     nav{
         position:relative;
     }

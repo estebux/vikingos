@@ -16,6 +16,20 @@
 figure{
     margin:15px 0;
 }
+.titulo-portada{
+    padding:16px;
+    background:radial-gradient(ellipse at center, #3c3020 0%, #29231c 45%, #1b1b1b 78%);
+}
+.imagen-portada{
+    position:relative;
+}
+.imagen-portada figcaption{
+    position:absolute;
+    inset:auto 0 0;
+    padding:20px 12px 10px;
+    color:#fff;
+    background:linear-gradient(transparent, #111 85%);
+}
 figure img{
     display:block;
     width:100%;
@@ -43,6 +57,23 @@ figcaption{
     margin-right:1%;
     padding:15px;
     background-color:#252525;
+}
+.elenco > article{
+    box-shadow:0 4px 12px #0006;
+}
+@media (hover:hover){
+    .tarjetas > article img{
+        filter:grayscale(35%);
+    }
+    .tarjetas > article:hover img,
+    .tarjetas > article:focus-within img{
+        filter:grayscale(0);
+    }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+    .tarjetas > article img{
+        transition:filter .25s ease;
+    }
 }
 .temporadas > article,
 .curiosidades > article{
