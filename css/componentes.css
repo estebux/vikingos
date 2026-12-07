@@ -70,11 +70,6 @@ figcaption{
         filter:grayscale(0);
     }
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-    .tarjetas > article img{
-        transition:filter .25s ease;
-    }
-}
 .temporadas > article,
 .curiosidades > article{
     display:inline-block;
@@ -125,6 +120,87 @@ article[id]{
     display:block;
     max-width:100%;
     border:0;
+}
+
+.tarjetas > article:focus-within,
+.temporadas > article:focus-within,
+.curiosidades > article:focus-within,
+.historia article:focus-within{
+    box-shadow:0 8px 20px #0008;
+}
+main a:focus-visible,
+main button:focus-visible{
+    outline:2px solid #e0b75e;
+    outline-offset:4px;
+}
+.boton:focus-visible{
+    background-color:#e0b75e;
+}
+@media (hover:hover){
+    .tarjetas > article:hover,
+    .temporadas > article:hover,
+    .curiosidades > article:hover,
+    .historia article:hover{
+        box-shadow:0 8px 20px #0008;
+    }
+    .boton:hover{
+        background-color:#e0b75e;
+    }
+}
+@media (prefers-reduced-motion:no-preference){
+    @keyframes entrada-contenido{
+        from{
+            opacity:0;
+            transform:translateY(12px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+    main > section,
+    main > aside{
+        animation:entrada-contenido .45s ease-out backwards;
+    }
+    main > section:nth-child(2){
+        animation-delay:.08s;
+    }
+    main > section:nth-child(n+3),
+    main > aside{
+        animation-delay:.16s;
+    }
+    .tarjetas > article,
+    .temporadas > article,
+    .curiosidades > article,
+    .historia article{
+        transition:transform .2s ease,box-shadow .2s ease;
+    }
+    .tarjetas > article:focus-within,
+    .temporadas > article:focus-within,
+    .curiosidades > article:focus-within,
+    .historia article:focus-within{
+        transform:translateY(-3px);
+    }
+    main a,
+    main button{
+        transition:color .2s ease,background-color .2s ease;
+    }
+    main input:not([type="checkbox"]),
+    main select,
+    main textarea{
+        transition:border-color .2s ease,background-color .2s ease;
+    }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+    .tarjetas > article:hover,
+    .temporadas > article:hover,
+    .curiosidades > article:hover,
+    .historia article:hover{
+        transform:translateY(-3px);
+    }
+    .tarjetas > article img{
+        transition:filter .25s ease;
+    }
 }
 
 @media (max-width:700px){
